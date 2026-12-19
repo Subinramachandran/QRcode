@@ -5,18 +5,18 @@ const App = () => {
   const [text, setText] = useState("")
 
   const downloadQR = () => {
-    const canvas = document.getElementById("qr-code")
+  const canvas = document.getElementById("qr-code")
+  if (!canvas) return
 
-    if (!canvas) return
-
-    const image = canvas.toDataURL("image/png")
-
+  canvas.toBlob((blob) => {
+    const url = URL.createObjectURL(blob)
     const link = document.createElement("a")
-    link.href = image
+    link.href = url
     link.download = "my-qrcode.png"
     link.click()
-    
-  }
+    URL.revokeObjectURL(url) 
+  }, "image/png")
+}
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 flex items-center justify-center p-3">
