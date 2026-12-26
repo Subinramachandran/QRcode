@@ -5,18 +5,26 @@ const App = () => {
   const [text, setText] = useState("")
 
   const downloadQR = () => {
-  const canvas = document.getElementById("qr-code")
-  if (!canvas) return
+    const canvas = document.getElementById("qr-code")
+    if (!canvas) return
 
-  canvas.toBlob((blob) => {
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement("a")
-    link.href = url
-    link.download = "my-qrcode.png"
-    link.click()
-    URL.revokeObjectURL(url) 
-  }, "image/png")
-}
+    canvas.toBlob((blob) => {
+      if (!blob) return
+
+      const url = URL.createObjectURL(blob)
+
+      const link = document.createElement("a")
+      link.href = url
+      link.download = "my-qrcode.png"
+
+      link.click()
+
+      setTimeout(() => {
+        URL.revokeObjectURL(url)
+      }, 1000)
+
+    }, "image/png")
+  }
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 flex items-center justify-center p-3">
@@ -97,12 +105,12 @@ const App = () => {
           ↓ Download QR Code
         </button>
         <button
-        
+
           className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition duration-200"
-          onClick={()=> setText("")}
+          onClick={() => setText("")}
         >
           Clear
-        </button>  
+        </button>
         {/* Footer */}
         <p className="text-center text-xs text-slate-400 mt-4">
           Simple • Fast • Secure
