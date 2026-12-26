@@ -100,13 +100,13 @@ const App = () => {
         <button
           onClick={downloadQR}
           disabled={!text}
-          className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition duration-200"
+          className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition duration-200 cursor-pointer"
         >
           ↓ Download QR Code
         </button>
         <button
 
-          className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition duration-200"
+          className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition duration-200 cursor-pointer"
           onClick={() => setText("")}
         >
           Clear
